@@ -48,9 +48,15 @@
 ├── notes/boot-2-init.html             # 第 2 篇：Android init 的两阶段启动
 ├── notes/boot-3-zygote.html           # 第 3 篇：Zygote 与 system_server 的孵化
 ├── notes/boot-4-system-server.html    # 第 4 篇：system_server 启动与桌面出现
+├── notes/tree-learning-path.html      # 数据结构入门系列总览
+├── notes/tree-1-binary.html           # 第 1 篇：二叉树
+├── notes/tree-2-bst.html              # 第 2 篇：BST
+├── notes/tree-3-red-black.html        # 第 3 篇：红黑树
 ├── assets/
 │   ├── css/site.css                 # 全站样式（含深色主题、代码块）
+│   ├── css/tree.css                 # 树交互演示样式
 │   ├── js/site.js                   # 主题、筛选、TOC、阅读进度、代码块
+│   ├── js/tree-demo.js              # 二叉树 / BST / 红黑树交互演示
 │   ├── vendor/prism/                # 本地 Prism 1.30.0（按需加载，含 LICENSE）
 │   └── og-image.png                 # 1200×630 社交分享图
 ├── avatar.png                       # 站点头像 / favicon
@@ -121,9 +127,9 @@
 - 文档中不要写具体硬件平台、产品型号、build fingerprint、内核字符串或内部 AOSP 树名；只写 Android / 内核版本。
 - 代码块必须带 `data-file` / `data-title` 和 `data-lang`；`site.js` 统一加代码头、语法高亮和复制按钮。
 - 代码块可节选：与主线无关的噪声段（调试日志、进程限制检查、`#if 0` 遗留代码）用一行注释 `// ……（省略：原因）` 标记省略，省略内容在标记里说清；主线语句原样保留。若读者要看全文，按 `data-file` 路径查源码。
-- 架构综述类文档可以使用现有的 `.flow-diagram` / `.seq-diagram` 组件与内联 SVG；`notes/binder-driver.html` 仍保留为独立的数据结构交互图，不要重写其内部逻辑。除此之外不再新增概念示意图。
+- 架构综述类文档可以使用现有的 `.flow-diagram` / `.seq-diagram` 组件与内联 SVG；算法教程可以使用 `assets/css/tree.css` + `assets/js/tree-demo.js` 做交互演示。`notes/binder-driver.html` 仍保留为独立的数据结构交互图，不要重写其内部逻辑。除此之外不再新增概念示意图。
 - 旧第 0–4 章已删除，旧 URL 由 `_redirects` 308 到 `notes/binder-learning-path`；第 5 章旧链接同样处理；旧第 1 章 `binder-code-1-client` 308 到总览章。
-- 目前正式笔记有十七篇：
+- 目前正式笔记有二十一篇：
   1. `notes/binder-driver.html` — Binder 驱动数据结构图解
   2. `notes/binder-learning-path.html` — Binder 源码阅读路线（6 章目录）
   3. `notes/binder-code-1-overview.html` — 第 1 章：调用链总览（地图 + 名词速查 + 阅读约定）
@@ -141,11 +147,16 @@
   15. `notes/boot-2-init.html` — 第 2 篇：Android init 的两阶段启动
   16. `notes/boot-3-zygote.html` — 第 3 篇：Zygote 与 system_server 的孵化
   17. `notes/boot-4-system-server.html` — 第 4 篇：system_server 启动与桌面出现
+  18. `notes/tree-learning-path.html` — 数据结构入门系列总览
+  19. `notes/tree-1-binary.html` — 第 1 篇：二叉树
+  20. `notes/tree-2-bst.html` — 第 2 篇：BST
+  21. `notes/tree-3-red-black.html` — 第 3 篇：红黑树
 - 新源码章节命名：`notes/binder-code-<n>-<slug>.html`；6 章路线已全部写完。
 - Input 系列命名：`notes/input-learning-path.html` 加 `notes/input-<n>-<slug>.html`；3 篇正文已完成。
 - 启动系列命名：`notes/boot-learning-path.html` 加 `notes/boot-<n>-<slug>.html`；4 篇正文已完成。
+- 数据结构系列命名：`notes/tree-learning-path.html` 加 `notes/tree-<n>-<slug>.html`；3 篇正文已完成。
 - 旧第 1 章的 BinderProxy / JNI 正文已在第 6 章重写；BpBinder 正文并入第 2 章。
-- 首页和笔记库统计数字（17 篇）必须与真实内容一致。
+- 首页和笔记库统计数字（21 篇）必须与真实内容一致。
 - 读者默认是系统开发者，不要反复做 App 对比。
 - 作者信息以仓库现有内容为准：Bolin、GitHub `li2531719785`、
   `2531719785@qq.com`。不要编造公司、学历或项目经历。
@@ -176,6 +187,10 @@
   - 启动第 2 篇：`https://home.bolinlab.top/notes/boot-2-init`
   - 启动第 3 篇：`https://home.bolinlab.top/notes/boot-3-zygote`
   - 启动第 4 篇：`https://home.bolinlab.top/notes/boot-4-system-server`
+  - 数据结构系列：`https://home.bolinlab.top/notes/tree-learning-path`
+  - 数据结构第 1 篇：`https://home.bolinlab.top/notes/tree-1-binary`
+  - 数据结构第 2 篇：`https://home.bolinlab.top/notes/tree-2-bst`
+  - 数据结构第 3 篇：`https://home.bolinlab.top/notes/tree-3-red-black`
 - 页面内部链接仍可保留 `.html`，方便 `python -m http.server` 本地预览；
   线上会 308 跳转，功能正常。
 - 新增页面后必须：
@@ -211,7 +226,7 @@
    打开 <http://127.0.0.1:8123/>。
 
 2. 修改后检查：
-   - 首页、笔记库、关于页、十七篇笔记、404
+   - 首页、笔记库、关于页、二十一篇笔记、404
    - 桌面宽度（1440）和手机宽度（390）无横向溢出
    - 控制台无 JS 错误
    - 主题切换、搜索、筛选、TOC 正常
@@ -228,9 +243,9 @@
 5. 每次完成后更新 `CHANGELOG.md`；如果项目状态有变化，同步更新本文件的
    “当前状态”和“下一步”。
 
-## 9. 当前状态（2026-12-04，Binder 6 章 + Input 3 篇 + Boot 4 篇完成）
+## 9. 当前状态（2026-12-04，Binder 6 章 + Input 3 篇 + Boot 4 篇 + Tree 3 篇完成）
 
-- 首页 / 笔记库 / 关于 / 404 / 十七篇笔记可访问：Binder 驱动图、源码路线第 1–6 章、Android Input 系列、Android 启动流程系列。
+- 首页 / 笔记库 / 关于 / 404 / 二十一篇笔记可访问：Binder 驱动图、源码路线第 1–6 章、Android Input 系列、Android 启动流程系列、数据结构入门系列。
 - 旧第 0–4 章已删除，旧 URL 308 到源码阅读路线；第 5 章旧链接同样 308；旧第 1 章 `binder-code-1-client` 308 到总览章。
 - 源码阅读路线固定 6 章：总览 → C++ 客户端 → 驱动 → 服务端 → servicemanager → Java/JNI 收尾。
 - 第 1 章已写：`notes/binder-code-1-overview.html`，只做导航（调用链地图、名词速查、阅读约定）。
@@ -241,10 +256,11 @@
 - 第 6 章已写：`notes/binder-code-6-java-jni.html`，用真实 AIDL `ISchedulingPolicyService` 的生成代码讲 `Stub.Proxy` → `BinderProxy` → JNI → `BpBinder`，并接回 Java 服务端 `Stub.onTransact`。
 - Input 系列已写：`notes/input-learning-path.html` 总览；第 1 篇 `input-1-kernel.html`（input_event / evdev）、第 2 篇 `input-2-native.html`（InputReader / InputDispatcher）、第 3 篇 `input-3-app.html`（InputChannel / ViewRootImpl / View）。
 - 启动系列已写：`notes/boot-learning-path.html` 总览；第 1 篇 `boot-1-kernel.html`（kernel → init）、第 2 篇 `boot-2-init.html`（init 两阶段）、第 3 篇 `boot-3-zygote.html`（Zygote / system_server）、第 4 篇 `boot-4-system-server.html`（boot phase / Launcher / BOOT_COMPLETED）。
+- 数据结构系列已写：`notes/tree-learning-path.html` 总览；第 1 篇 `tree-1-binary.html`（二叉树 / 遍历）、第 2 篇 `tree-2-bst.html`（BST / 退化）、第 3 篇 `tree-3-red-black.html`（红黑树 / 旋转 / 插入修复）。交互组件在 `assets/css/tree.css` 和 `assets/js/tree-demo.js`。
 - 内核源码：`/home/libolin/v610/vendor/open_source/common-kernel-6.6`（6.6.47）。
-- 首页 / 笔记库统计为 17 篇，sitemap 20 个 URL。
+- 首页 / 笔记库统计为 21 篇，sitemap 24 个 URL。
 - 本地 Prism 1.30.0 按需加载；CSS / JS 版本号 `?v=20261204a`。
-- 工作区：Binder 6 章、Input 3 篇、Boot 4 篇已完成；Cloudflare Pages 自动部署 `main`。
+- 工作区：Binder 6 章、Input 3 篇、Boot 4 篇、Tree 3 篇已完成；Cloudflare Pages 自动部署 `main`。
 - 最近关键提交：
   - `9b93b8e` 总览章地图补返回路径、handle 词条改写
   - `c69c562` 第 1 章场景、地图、名词速查
@@ -255,10 +271,11 @@
   - 本次：新增第 6 章 AIDL → JNI → BpBinder（见 GitHub history）
   - 本次：新增 Android Input 系列总览 + 3 篇正文（见 GitHub history）
   - 本次：新增 Android 启动流程系列总览 + 4 篇正文（见 GitHub history）
+  - 本次：新增数据结构入门系列总览 + 3 篇正文 + tree-demo 交互组件（见 GitHub history）
 
 ## 10. 下一步建议
 
-1. 内容维护：Binder 6 章、Input 3 篇与 Boot 4 篇已完整，后续优先按真实问题修订，不再补概念章节。
+1. 内容维护：Binder 6 章、Input 3 篇、Boot 4 篇与 Tree 3 篇已完整，后续优先按真实问题修订，不再补概念章节。
 2. 可选增强：给每篇长文生成独立 OG 封面、增加 RSS / Atom 订阅。
 3. 继续保证：代码完整上下文 > 解释 > 运行证据；不写概念章节，不用 `service check` 示例。
 

@@ -73,8 +73,8 @@
       <h1>笔记库</h1>
       <p>公开的学习工作台。这里放已经整理好的图解、路线和源码笔记；还没想清楚的内容，会先留在“在整理”里。</p>
       <div class="hero-stats">
-        <div class="hero-stat"><b>17</b><span>篇已发布</span></div>
-        <div class="hero-stat"><b>04</b><span>个主题方向</span></div>
+        <div class="hero-stat"><b>21</b><span>篇已发布</span></div>
+        <div class="hero-stat"><b>05</b><span>个主题方向</span></div>
         <div class="hero-stat"><b>UPDATING</b><span>持续修订</span></div>
       </div>
     </section>
@@ -90,8 +90,9 @@
         <button class="filter-chip" type="button" data-filter="binder" aria-pressed="false">Binder</button>
         <button class="filter-chip" type="button" data-filter="kernel" aria-pressed="false">Kernel</button>
         <button class="filter-chip" type="button" data-filter="roadmap" aria-pressed="false">学习路线</button>
+        <button class="filter-chip" type="button" data-filter="datastructure" aria-pressed="false">数据结构</button>
       </div>
-      <span class="mono muted" id="noteCount" aria-live="polite">17 篇笔记</span>
+      <span class="mono muted" id="noteCount" aria-live="polite">21 篇笔记</span>
     </div>
 
     <div class="note-grid" id="noteGrid">
@@ -347,6 +348,74 @@
             <span class="tag">Boot</span>
           </div>
           <span class="card-read">约 20 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card is-featured reveal" href="tree-learning-path.html" data-note-card data-tags="datastructure algorithm" data-search="数据结构 二叉树 bst 红黑树 教程 新手 遍历 查找 平衡 旋转 图解">
+        <div class="card-meta">
+          <span class="card-type">Series / Data Structure</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">数据结构入门</span><span class="title-line">从二叉树到红黑树</span></h2>
+        <p>三篇把树讲成人话：先认识树，再把顺序装进树里，最后看红黑树怎么用颜色和旋转保持平衡。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Algorithm</span>
+            <span class="tag">Tree</span>
+            <span class="tag">Beginner</span>
+          </div>
+          <span class="card-read">3 篇 · 约 60 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="tree-1-binary.html" data-note-card data-tags="datastructure algorithm" data-search="数据结构 第1篇 二叉树 根 叶子 高度 前序 中序 后序 层序 遍历 递归">
+        <div class="card-meta">
+          <span class="card-type">Tree 01 / Binary</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 1 篇：二叉树</span><span class="title-line">先学会在树上看路</span></h2>
+        <p>用家族树和决策树认识节点、高度和四种遍历，配可一步步播放的遍历演示。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Algorithm</span>
+            <span class="tag">Tree</span>
+            <span class="tag">Beginner</span>
+          </div>
+          <span class="card-read">约 15 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="tree-2-bst.html" data-note-card data-tags="datastructure algorithm" data-search="数据结构 第2篇 bst 二叉搜索树 查找 插入 删除 退化 链表 中序 有序 复杂度">
+        <div class="card-meta">
+          <span class="card-type">Tree 02 / BST</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 2 篇：BST</span><span class="title-line">把有序装进树里</span></h2>
+        <p>左小右大让查找有了方向，但顺序插入会让树退化成链表。用演示看清 O(log n) 和 O(n)。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Algorithm</span>
+            <span class="tag">Tree</span>
+            <span class="tag">Beginner</span>
+          </div>
+          <span class="card-read">约 20 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="tree-3-red-black.html" data-note-card data-tags="datastructure algorithm" data-search="数据结构 第3篇 红黑树 规则 颜色 黑高 旋转 插入 修复 平衡 bst">
+        <div class="card-meta">
+          <span class="card-type">Tree 03 / Red-Black</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 3 篇：红黑树</span><span class="title-line">让树自己保持平衡</span></h2>
+        <p>五条颜色规则、左右旋和三种插入修复，用三组预设演示看懂红黑树如何防止树长歪。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Algorithm</span>
+            <span class="tag">Tree</span>
+            <span class="tag">Advanced</span>
+          </div>
+          <span class="card-read">约 25 min</span>
         </div>
         <span class="card-arrow" aria-hidden="true">↗</span>
       </a>

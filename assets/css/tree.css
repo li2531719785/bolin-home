@@ -1,0 +1,180 @@
+/* ---------- interactive tree tutorial ---------- */
+.tree-demo {
+  margin: 22px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.tree-demo:not(.is-ready) .tree-controls,
+.tree-demo:not(.is-ready) .tree-status,
+.tree-demo:not(.is-ready) .tree-metrics { display: none; }
+.tree-demo-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+.tree-demo-kicker {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.tree-demo h3 {
+  margin-top: 5px;
+  color: var(--ink);
+  font-size: 17px;
+  letter-spacing: -.025em;
+}
+.tree-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 2px;
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--muted);
+}
+.tree-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.tree-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--accent);
+}
+.tree-legend i.is-black { background: #1c2430; border-color: #1c2430; }
+.tree-legend i.is-red { background: var(--accent-2); border-color: var(--accent-2); }
+.tree-canvas {
+  overflow-x: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+.tree-canvas svg {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+}
+.tree-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+}
+.tree-controls button,
+.tree-controls input {
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+.tree-controls button {
+  padding: 7px 11px;
+  cursor: pointer;
+  transition: border-color .18s, color .18s, transform .18s;
+}
+.tree-controls button:hover,
+.tree-controls button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.tree-controls button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.tree-controls input {
+  width: 92px;
+  padding: 7px 9px;
+  outline: none;
+}
+.tree-controls input:focus {
+  border-color: var(--accent);
+}
+.tree-controls .tree-control-spacer { flex: 1 1 auto; }
+.tree-status {
+  min-height: 2.6em;
+  margin-top: 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.7;
+}
+.tree-status strong { color: var(--ink); }
+.tree-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: var(--faint);
+}
+.tree-metrics b { color: var(--accent); font-weight: 600; }
+
+/* SVG nodes */
+.tree-node circle {
+  fill: var(--accent);
+  stroke: color-mix(in srgb, var(--accent) 55%, var(--line));
+  stroke-width: 1.5;
+  transition: fill .18s, stroke .18s, opacity .18s;
+}
+.tree-node text {
+  fill: #fff;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+.tree-node.is-visited circle { opacity: .62; }
+.tree-node.is-active circle {
+  stroke: var(--accent-2);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--accent-2) 55%, transparent));
+}
+.tree-node.rb-red circle { fill: var(--accent-2); stroke: var(--accent-2); }
+.tree-node.rb-black circle { fill: #1c2430; stroke: #1c2430; }
+.tree-node.rb-black.is-active circle { stroke: #fff; }
+.tree-edge {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  transition: stroke .18s, stroke-width .18s;
+}
+.tree-edge.is-active {
+  stroke: var(--accent-2);
+  stroke-width: 2.5;
+}
+.tree-empty {
+  padding: 40px 16px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-align: center;
+}
+.tree-demo-note {
+  margin-top: 10px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 8px;
+  line-height: 1.7;
+}
+@media (max-width: 640px) {
+  .tree-demo { padding: 14px; }
+  .tree-demo-head { flex-direction: column; gap: 8px; }
+  .tree-canvas { padding: 6px; }
+  .tree-canvas svg { min-width: 480px; }
+  .tree-controls input { width: 78px; }
+}

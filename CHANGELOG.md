@@ -15,6 +15,48 @@ Bolin Lab 的开发记录。每次完成一轮开发后追加一条，至少包�
 
 ## 2026-12-04
 
+### 新增数据结构入门系列：二叉树 → BST → 红黑树
+
+**目标：** 做一套零基础友好的树结构教程，用可交互演示代替大段代码，让新手先看懂结构和操作，再理解 BST 与红黑树的平衡规则。
+
+**改动：**
+
+- 新增 `notes/tree-learning-path.html`：系列总览、三种树的分工图、阅读顺序、复杂度对照和名词速查。
+- 新增 `notes/tree-1-binary.html`：节点/根/叶子/高度、前序/中序/后序/层序，配可逐步播放的遍历演示。
+- 新增 `notes/tree-2-bst.html`：左小右大、查找、插入、删除三种情况、顺序插入退化演示。
+- 新增 `notes/tree-3-red-black.html`：五条颜色规则、左右旋、三种插入修复预设、删除进阶折叠区。
+- 新增 `assets/css/tree.css` 和 `assets/js/tree-demo.js`：原生 SVG 树渲染、遍历/BST/红黑树演示、静态 SVG 兜底，无外部依赖。
+- 笔记库新增 4 张卡片和“数据结构”筛选，统计改为 21 篇；首页统计改为 21 篇，latest-note 增加系列入口。
+- `sitemap.xml` 增加 4 个 URL，总数变为 24；README、AGENTS 同步目录、笔记列表、统计和交互组件说明。
+- 未改 `site.css` / `site.js`，资源版本保持 `?v=20261204a`。
+
+**涉及文件：**
+
+- `notes/tree-learning-path.html`（新增）
+- `notes/tree-1-binary.html`（新增）
+- `notes/tree-2-bst.html`（新增）
+- `notes/tree-3-red-black.html`（新增）
+- `assets/css/tree.css`（新增）
+- `assets/js/tree-demo.js`（新增）
+- `notes/index.html`
+- `index.html`
+- `sitemap.xml`
+- `README.md`
+- `AGENTS.md`
+- `CHANGELOG.md`
+
+**验证：**
+
+- `node --check assets/js/tree-demo.js` 通过。
+- Node 随机测试：BST 中序有序；红黑树随机插入后五条规则成立；左右旋后中序序列不变。
+- 本地 `python -m http.server 8123`：4 个新页面、首页、笔记库、sitemap 均返回 200。
+- HTML 标签配对、站内链接、锚点检查 0 错误；sitemap 可解析，共 24 个 URL。
+- 交互容器保留静态 SVG 兜底；关闭 JS 时页面仍有初始树。
+
+**下一步：** 观察新手对红黑树三组预设的反馈；如果反馈仍偏难，再补一张“只看颜色变化”的极简图，不扩成完整实现课。
+
+**Commit：** 本次提交（见 GitHub history）。
+
 ### 新增 Android 启动流程系列：从按下电源到桌面
 
 **目标：** 用 4 篇教程串起 Android 启动主线：bootloader → kernel → init → Zygote → system_server → Launcher，保持高层视角，重点讲清交棒点。

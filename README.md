@@ -40,10 +40,16 @@ Bolin 的个人学习资料站，公开记录 Android、Linux、Binder、Framewo
 │   ├── boot-2-init.html             # 第 2 篇：Android init 的两阶段启动
 │   ├── boot-3-zygote.html           # 第 3 篇：Zygote 与 system_server 的孵化
 │   ├── boot-4-system-server.html    # 第 4 篇：system_server 启动与桌面出现
+│   ├── tree-learning-path.html      # 数据结构入门系列总览
+│   ├── tree-1-binary.html           # 第 1 篇：二叉树
+│   ├── tree-2-bst.html              # 第 2 篇：BST
+│   ├── tree-3-red-black.html        # 第 3 篇：红黑树
 │   └── binder-driver.html           # Binder 驱动数据结构交互图解
 ├── assets/
 │   ├── css/site.css                 # 站点样式
+│   ├── css/tree.css                 # 树交互演示样式
 │   ├── js/site.js                   # 主题、筛选、目录、进度条、代码块
+│   ├── js/tree-demo.js              # 二叉树 / BST / 红黑树交互演示
 │   ├── vendor/prism/                # 本地 Prism 1.30.0（按需加载）
 │   └── og-image.png                 # 1200×630 社交分享图
 ├── avatar.png
