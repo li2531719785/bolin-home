@@ -35,6 +35,11 @@ Bolin 的个人学习资料站，公开记录 Android、Linux、Binder、Framewo
 │   ├── input-1-kernel.html          # 第 1 篇：内核输入子系统与 evdev
 │   ├── input-2-native.html          # 第 2 篇：InputReader 与 InputDispatcher
 │   ├── input-3-app.html             # 第 3 篇：从 InputChannel 到 View
+│   ├── boot-learning-path.html      # Android 启动流程系列总览
+│   ├── boot-1-kernel.html           # 第 1 篇：从 bootloader 到内核 init
+│   ├── boot-2-init.html             # 第 2 篇：Android init 的两阶段启动
+│   ├── boot-3-zygote.html           # 第 3 篇：Zygote 与 system_server 的孵化
+│   ├── boot-4-system-server.html    # 第 4 篇：system_server 启动与桌面出现
 │   └── binder-driver.html           # Binder 驱动数据结构交互图解
 ├── assets/
 │   ├── css/site.css                 # 站点样式

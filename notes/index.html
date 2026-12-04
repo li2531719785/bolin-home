@@ -73,7 +73,7 @@
       <h1>笔记库</h1>
       <p>公开的学习工作台。这里放已经整理好的图解、路线和源码笔记；还没想清楚的内容，会先留在“在整理”里。</p>
       <div class="hero-stats">
-        <div class="hero-stat"><b>12</b><span>篇已发布</span></div>
+        <div class="hero-stat"><b>17</b><span>篇已发布</span></div>
         <div class="hero-stat"><b>04</b><span>个主题方向</span></div>
         <div class="hero-stat"><b>UPDATING</b><span>持续修订</span></div>
       </div>
@@ -91,7 +91,7 @@
         <button class="filter-chip" type="button" data-filter="kernel" aria-pressed="false">Kernel</button>
         <button class="filter-chip" type="button" data-filter="roadmap" aria-pressed="false">学习路线</button>
       </div>
-      <span class="mono muted" id="noteCount" aria-live="polite">12 篇笔记</span>
+      <span class="mono muted" id="noteCount" aria-live="polite">17 篇笔记</span>
     </div>
 
     <div class="note-grid" id="noteGrid">
@@ -265,6 +265,91 @@
         </div>
         <span class="card-arrow" aria-hidden="true">↗</span>
       </a>
+      <a class="note-card is-featured reveal" href="boot-learning-path.html" data-note-card data-tags="android framework kernel" data-search="android 启动流程 系列 bootloader kernel init zygote system_server launcher boot_completed 教程 图解">
+        <div class="card-meta">
+          <span class="card-type">Series / Android Boot</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">Android 启动流程</span><span class="title-line">从按下电源到桌面</span></h2>
+        <p>四篇教程按启动顺序走一遍：bootloader、kernel、init、Zygote、system_server 到 Launcher。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Framework</span>
+            <span class="tag">Kernel</span>
+          </div>
+          <span class="card-read">4 篇 · 约 70 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="boot-1-kernel.html" data-note-card data-tags="android kernel" data-search="android 启动流程 第1篇 bootloader kernel start_kernel rest_init kernel_init run_init_process init pid1">
+        <div class="card-meta">
+          <span class="card-type">Boot 01 / Kernel</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 1 篇：从 bootloader</span><span class="title-line">到内核 init</span></h2>
+        <p>start_kernel、rest_init 和 kernel_init 如何创建 PID 1，并把控制权交给 Android init。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Kernel</span>
+            <span class="tag">Boot</span>
+          </div>
+          <span class="card-read">约 15 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="boot-2-init.html" data-note-card data-tags="android kernel framework" data-search="android 启动流程 第2篇 init first stage second stage selinux property init.rc zygote-start service">
+        <div class="card-meta">
+          <span class="card-type">Boot 02 / init</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 2 篇：Android init</span><span class="title-line">的两阶段启动</span></h2>
+        <p>first stage 搭环境，second stage 解析 rc、启动属性服务，最后触发 zygote-start。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Kernel</span>
+            <span class="tag">Boot</span>
+          </div>
+          <span class="card-read">约 20 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="boot-3-zygote.html" data-note-card data-tags="android framework" data-search="android 启动流程 第3篇 zygote app_process zygoteinit preload forksystemserver system_server">
+        <div class="card-meta">
+          <span class="card-type">Boot 03 / Zygote</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 3 篇：Zygote 与</span><span class="title-line">system_server 的孵化</span></h2>
+        <p>Zygote 预加载类与资源，forkSystemServer 创建 system_server，父进程继续等待 app 请求。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Framework</span>
+            <span class="tag">Boot</span>
+          </div>
+          <span class="card-read">约 20 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="boot-4-system-server.html" data-note-card data-tags="android framework" data-search="android 启动流程 第4篇 system_server systemserverrun systemservicemanager activitymanagerservice systemready launcher boot_completed">
+        <div class="card-meta">
+          <span class="card-type">Boot 04 / system_server</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 4 篇：system_server</span><span class="title-line">启动与桌面出现</span></h2>
+        <p>系统服务按 boot phase 启动，AMS 拉起 Launcher，finishBooting 发出 BOOT_COMPLETED。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Framework</span>
+            <span class="tag">Boot</span>
+          </div>
+          <span class="card-read">约 20 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
       <a class="note-card is-featured reveal" href="binder-driver.html" data-note-card data-tags="android binder kernel" data-search="android binder 驱动 数据结构 内核 proc thread node ref transaction buffer alloc 源码 图解">
         <div class="card-meta">
           <span class="card-type">Deep dive / Interactive</span>
@@ -319,11 +404,6 @@
       <div class="planned-row">
         <span class="planned-tag">Kernel</span>
         <span class="planned-title">Linux 字符设备驱动：从 file_operations 到 mmap</span>
-        <span class="planned-status">计划中</span>
-      </div>
-      <div class="planned-row">
-        <span class="planned-tag">Framework</span>
-        <span class="planned-title">Android 启动流程与 system_server 的诞生</span>
         <span class="planned-status">计划中</span>
       </div>
       <div class="planned-row">

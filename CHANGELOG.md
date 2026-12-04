@@ -15,6 +15,47 @@ Bolin Lab 的开发记录。每次完成一轮开发后追加一条，至少包�
 
 ## 2026-12-04
 
+### 新增 Android 启动流程系列：从按下电源到桌面
+
+**目标：** 用 4 篇教程串起 Android 启动主线：bootloader → kernel → init → Zygote → system_server → Launcher，保持高层视角，重点讲清交棒点。
+
+**改动：**
+
+- 新增 `notes/boot-learning-path.html`：启动链 SVG、四篇阅读顺序、启动进度事件表、名词速查和源码地图。
+- 新增 `notes/boot-1-kernel.html`：`start_kernel`、`rest_init`、`kernel_init` 到 `run_init_process`，讲清 PID 1 和内核交棒。
+- 新增 `notes/boot-2-init.html`：`FirstStageMain` / `SetupSelinux` / `SecondStageMain`、属性服务、`init.rc` trigger 和 `zygote-start`。
+- 新增 `notes/boot-3-zygote.html`：`app_process`、`ZygoteInit.main`、预加载和 `forkSystemServer`。
+- 新增 `notes/boot-4-system-server.html`：`SystemServer.run`、boot phase、`AMS.systemReady`、Launcher 和 `finishBooting` / `BOOT_COMPLETED`。
+- 笔记库新增 5 张卡片，统计改为 17 篇；移除“在整理中”的启动流程计划项；首页统计改为 17 篇，latest-note 增加系列入口。
+- `sitemap.xml` 增加 5 个 URL，总数变为 20；README、AGENTS 同步目录、笔记列表、统计和 SEO 地址。
+- 未改 `site.css` / `site.js`，资源版本保持 `?v=20261204a`。
+
+**涉及文件：**
+
+- `notes/boot-learning-path.html`（新增）
+- `notes/boot-1-kernel.html`（新增）
+- `notes/boot-2-init.html`（新增）
+- `notes/boot-3-zygote.html`（新增）
+- `notes/boot-4-system-server.html`（新增）
+- `notes/index.html`
+- `index.html`
+- `sitemap.xml`
+- `README.md`
+- `AGENTS.md`
+- `CHANGELOG.md`
+
+**验证：**
+
+- 本地 `python -m http.server 8123`：启动系列 5 个页面、首页、笔记库、`sitemap.xml` 均返回 200。
+- HTML 标签配对检查通过；站内链接与锚点检查 0 个断链；正文代码块均带 `data-file` / `data-title` 和 `data-lang`。
+- `sitemap.xml` 可解析，共 20 个 URL；新增页面 canonical / og:url 均使用无 `.html` 的最终地址。
+- 新页面未出现具体硬件平台、产品型号或 build fingerprint；bootloader 只做概念图和职责说明。
+- 代码节选只保留主线，vendor 定制分支用省略标记跳过。
+
+**下一步：** 启动流程系列保持教程定位；后续按真实启动问题补充排障细节，不扩成逐函数源码章节。
+
+**Commit：** 本次提交（见 GitHub history）。
+
 ### 调整文章页 TOC 布局：正文 820 + 目录贴右
 
 **目标：** 解决文章页 “On this page” 右侧留白过多的问题，同时让正文获得更合适的阅读宽度。
