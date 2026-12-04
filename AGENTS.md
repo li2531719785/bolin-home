@@ -226,7 +226,7 @@
 - Input 系列已写：`notes/input-learning-path.html` 总览；第 1 篇 `input-1-kernel.html`（input_event / evdev）、第 2 篇 `input-2-native.html`（InputReader / InputDispatcher）、第 3 篇 `input-3-app.html`（InputChannel / ViewRootImpl / View）。
 - 内核源码：`/home/libolin/v610/vendor/open_source/common-kernel-6.6`（6.6.47）。
 - 首页 / 笔记库统计为 12 篇，sitemap 15 个 URL。
-- 本地 Prism 1.30.0 按需加载；CSS / JS 版本号 `?v=20261116f`。
+- 本地 Prism 1.30.0 按需加载；CSS / JS 版本号 `?v=20261204a`。
 - 工作区：Binder 6 章与 Input 3 篇已完成；Cloudflare Pages 自动部署 `main`。
 - 最近关键提交：
   - `9b93b8e` 总览章地图补返回路径、handle 词条改写
