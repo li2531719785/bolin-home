@@ -341,7 +341,7 @@
         <p><strong>ioctl 返回后 mIn 里是驱动发回的 BR_* 命令，谁解析它们？</strong>下一节 <code>waitForResponse</code>。</p>
 
         <h2>五、waitForResponse</h2>
-        <p>同步调用的等待循环：<code>talkWithDriver</code> 取回命令，读一个 <code>cmd</code>，按类型处理。主线只有 <code>BR_REPLY</code>；<code>default</code> 分支是嵌套调用，第 4 章再读。</p>
+        <p>同步调用的等待循环：<code>talkWithDriver</code> 取回命令，读一个 <code>cmd</code>，按类型处理。主线只有 <code>BR_REPLY</code>；<code>default</code> 分支是嵌套调用，<a href="binder-code-4-server.html#ch4-execute">第 4 章</a>再读。</p>
         <pre id="ch2-waitforresponse" data-file="frameworks/native/libs/binder/IPCThreadState.cpp" data-lang="cpp"><code class="language-cpp">status_t IPCThreadState::waitForResponse(Parcel *reply, status_t *acquireResult)
 {
     uint32_t cmd;
@@ -431,7 +431,7 @@ finish:
           <li><strong><code>BR_REPLY</code></strong>：读出 <code>binder_transaction_data</code>，把回复数据接上 <code>reply</code> Parcel（见下）；带 <code>TF_STATUS_CODE</code> 时从 buffer 读错误码并释放缓冲区。</li>
           <li><strong><code>BR_TRANSACTION_COMPLETE</code></strong>：oneway 完成的标志；没有 <code>reply</code> 和 <code>acquireResult</code> 时直接结束。同步调用收到它只表示写端已入队，还要继续等 <code>BR_REPLY</code>。</li>
           <li><strong><code>BR_DEAD_REPLY</code></strong> 转成 <code>DEAD_OBJECT</code>，<strong><code>BR_FAILED_REPLY</code></strong> 转成 <code>FAILED_TRANSACTION</code>；其他错误分支同样走 <code>finish</code> 返回。</li>
-          <li><strong><code>default: executeCommand(cmd)</code></strong>：调用方线程也可能收到 <code>BR_TRANSACTION</code>，那是嵌套进来的新调用，留到第 4 章。</li>
+          <li><strong><code>default: executeCommand(cmd)</code></strong>：调用方线程也可能收到 <code>BR_TRANSACTION</code>，那是嵌套进来的新调用，留到<a href="binder-code-4-server.html#ch4-execute">第 4 章</a>。</li>
         </ul>
         <p id="ch2-ipcsetdataref"><code>BR_REPLY</code> 里这段地址为什么能直接用：每个 Binder 进程启动时
         <code>ProcessState</code> 会 mmap 一块约 1MB 的区域交给驱动管理（本树
@@ -451,7 +451,7 @@ finish:
           <a class="text-link" href="binder-code-1-overview.html">← 第 1 章 调用链总览</a>
           <a class="text-link" href="binder-code-3-driver.html">第 3 章 <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-        <div class="article-footer-meta">Bolin Lab · Binder 源码阅读 · 第 2 章 · 最后更新 2026.11.17<br>源码：AOSP Android 15。</div>
+        <div class="article-footer-meta">Bolin Lab · Binder 源码阅读 · 第 2 章 · 最后更新 2026.12.04<br>源码：AOSP Android 15。</div>
       </article>
 
       <aside class="article-toc" aria-label="文章目录">

@@ -73,7 +73,7 @@
       <h1>笔记库</h1>
       <p>公开的学习工作台。这里放已经整理好的图解、路线和源码笔记；还没想清楚的内容，会先留在“在整理”里。</p>
       <div class="hero-stats">
-        <div class="hero-stat"><b>05</b><span>篇已发布</span></div>
+        <div class="hero-stat"><b>08</b><span>篇已发布</span></div>
         <div class="hero-stat"><b>03</b><span>个主题方向</span></div>
         <div class="hero-stat"><b>UPDATING</b><span>持续修订</span></div>
       </div>
@@ -91,7 +91,7 @@
         <button class="filter-chip" type="button" data-filter="kernel" aria-pressed="false">Kernel</button>
         <button class="filter-chip" type="button" data-filter="roadmap" aria-pressed="false">学习路线</button>
       </div>
-      <span class="mono muted" id="noteCount" aria-live="polite">05 篇笔记</span>
+      <span class="mono muted" id="noteCount" aria-live="polite">08 篇笔记</span>
     </div>
 
     <div class="note-grid" id="noteGrid">
@@ -141,6 +141,57 @@
             <span class="tag">Android</span>
             <span class="tag">Binder</span>
             <span class="tag">Kernel</span>
+          </div>
+          <span class="card-read">约 25 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="binder-code-4-server.html" data-note-card data-tags="android binder framework" data-search="android binder 源码阅读 第4章 服务端 executecommand br_transaction bbinder ontransact javabbinder binder.execTransact sendreply bc_reply br_reply">
+        <div class="card-meta">
+          <span class="card-type">Source walk 04 / Server</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 4 章：executeCommand</span><span class="title-line">→ Binder.execTransact</span></h2>
+        <p>服务端收到 BR_TRANSACTION 后，如何经过 BBinder、JavaBBinder 到 Java 方法，再用 BC_REPLY 把结果送回客户端。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Binder</span>
+            <span class="tag">Framework</span>
+          </div>
+          <span class="card-read">约 25 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="binder-code-5-servicemanager.html" data-note-card data-tags="android binder framework" data-search="android binder 源码阅读 第5章 servicemanager context manager handle 0 addservice checkservice getservice defaultservicemanager bpbinder">
+        <div class="card-meta">
+          <span class="card-type">Source walk 05 / Manager</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 5 章：servicemanager</span><span class="title-line">→ addService / checkService</span></h2>
+        <p>servicemanager 如何成为 handle 0、保存服务代理，客户端又怎样通过一次普通 Binder 调用取回句柄。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Binder</span>
+            <span class="tag">Framework</span>
+          </div>
+          <span class="card-read">约 20 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="binder-code-6-java-jni.html" data-note-card data-tags="android binder java" data-search="android binder 源码阅读 第6章 java jni aidl stub proxy binderproxy transactnative bpbinder javabbinder ontransact schedulingpolicyservice">
+        <div class="card-meta">
+          <span class="card-type">Source walk 06 / Java JNI</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 6 章：AIDL Stub.Proxy</span><span class="title-line">→ BpBinder</span></h2>
+        <p>从 AIDL 生成代码读到 BinderProxy、JNI 和 BpBinder，再看 Java 服务如何从 Binder.execTransact 回到 Stub.onTransact。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Binder</span>
+            <span class="tag">Java</span>
           </div>
           <span class="card-read">约 25 min</span>
         </div>
@@ -206,11 +257,6 @@
         <span class="planned-tag">Framework</span>
         <span class="planned-title">Android 启动流程与 system_server 的诞生</span>
         <span class="planned-status">计划中</span>
-      </div>
-      <div class="planned-row">
-        <span class="planned-tag">Native</span>
-        <span class="planned-title">JNI 与 libbinder：一次 Java 调用如何落到 ioctl</span>
-        <span class="planned-status waiting">先修中</span>
       </div>
       <div class="planned-row">
         <span class="planned-tag">Practice</span>

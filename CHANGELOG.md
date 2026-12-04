@@ -13,6 +13,49 @@ Bolin Lab 的开发记录。每次完成一轮开发后追加一条，至少包�
 > 给 AI 的提示：开始工作前先读最新一条；完成后不要忘记追加记录并更新
 > `AGENTS.md` 的“当前状态”。
 
+## 2026-12-04
+
+### 完成 Binder 源码阅读路线第 4–6 章
+
+**目标：** 按既定路线补完最后三章：服务端 `executeCommand` → `Binder.execTransact`、servicemanager 注册/查找、AIDL `Stub.Proxy` → JNI → `BpBinder`，让六章源码链路闭合。
+
+**改动：**
+
+- 新增 `notes/binder-code-4-server.html`：从 `BR_TRANSACTION` 读 `executeCommand`，接 `BBinder::transact` / 默认 `onTransact`、`JavaBBinder::onTransact`、Java `Binder.execTransact`；补 `sendReply` / `BC_REPLY` 回程，并在驱动里对照 `binder_transaction(reply=true)` 的事务栈查找和入队唤醒。
+- 新增 `notes/binder-code-5-servicemanager.html`：读 Android 15 的 Looper 版 servicemanager main、`becomeContextManager` 对应的内核 `BINDER_SET_CONTEXT_MGR`、`ServiceManager::addService` / `checkService` / `tryGetService`，以及客户端 `defaultServiceManager`、`BpBinder(0)` 和驱动 handle 0 分支。
+- 新增 `notes/binder-code-6-java-jni.html`：用真实 AIDL `ISchedulingPolicyService` 的生成代码讲 `Stub.Proxy` / `Stub.onTransact`，再读 `BinderProxy.transact`、JNI `android_os_BinderProxy_transact`、`JavaBBinder` 和 Java 服务实现，最后用六章闭环图收尾。
+- 路线页补齐第 4–6 章链接和简介；第 3 章末链接改为第 4 章；第 2 章嵌套调用段落补第 4 章链接。
+- 笔记库新增 3 张卡片，统计改为 08 篇；首页统计改为 08 篇，latest-note 增加第 4–6 章；移除已完成的 JNI 计划项。
+- `sitemap.xml` 增加第 4–6 章 URL 并更新首页 / 笔记库 / 路线页 lastmod；README、AGENTS 同步目录、八篇笔记列表、SEO 地址、当前状态和下一步。
+- 未改 `site.css` / `site.js`，资源版本保持 `?v=20261116f`。
+
+**涉及文件：**
+
+- `notes/binder-code-4-server.html`（新增）
+- `notes/binder-code-5-servicemanager.html`（新增）
+- `notes/binder-code-6-java-jni.html`（新增）
+- `notes/binder-learning-path.html`
+- `notes/index.html`
+- `notes/binder-code-2-native.html`
+- `notes/binder-code-3-driver.html`
+- `index.html`
+- `sitemap.xml`
+- `README.md`
+- `AGENTS.md`
+- `CHANGELOG.md`
+
+**验证：**
+
+- 本地 `python -m http.server 8123`：首页、笔记库、路线页、第 4–6 章、`sitemap.xml`、CSS / JS 均返回 200。
+- 13 个 HTML 页面通过标签配对检查；站内链接与锚点检查 0 个断链；新增页面所有代码块均带 `data-file` / `data-title` 和 `data-lang`。
+- `sitemap.xml` 可解析，共 11 个 URL；新增第 4–6 章 canonical / og:url 均使用无 `.html` 的最终地址。
+- 第 6 章生成代码来自本树 prebuilt `out/host/linux-x86/bin/aidl --lang=java`，对 `frameworks/base/core/java/android/os/ISchedulingPolicyService.aidl` 生成后按行节选。
+- 新增页面未出现具体硬件平台、产品型号或 build fingerprint；源码引用只写 Android / 内核版本。
+
+**下一步：** 6 章路线已完整；后续优先按真实问题修订，可选给长文生成独立 OG 封面、增加 RSS / Atom。
+
+**Commit：** 本次提交（见 GitHub history）。
+
 ## 2026-11-17
 
 ### 新增第 3 章：binder_ioctl → binder_thread_read
