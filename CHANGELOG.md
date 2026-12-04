@@ -15,6 +15,46 @@ Bolin Lab 的开发记录。每次完成一轮开发后追加一条，至少包�
 
 ## 2026-12-04
 
+### 新增 Android Input 系列：内核 → Native → App
+
+**目标：** 用图文综述的方式串起一条输入事件从内核到应用的完整链路，保持高层视角，不围绕具体外设类型展开。
+
+**改动：**
+
+- 新增 `notes/input-learning-path.html`：系列总览，内联 SVG 分层图、三篇阅读顺序、名词速查和源码地图。
+- 新增 `notes/input-1-kernel.html`：设备驱动 → input core → evdev → `/dev/input/eventN`，讲 `struct input_event`、`EV_KEY` / `EV_ABS` / `EV_REL` / `EV_SYN`、`SYN_REPORT` 和设备能力。
+- 新增 `notes/input-2-native.html`：`EventHub` → `InputReader` → Mapper → `InputDispatcher` → `InputChannel`，带 Reader 管线、Dispatcher 目标选择、焦点 / 命中 / ANR 的流程图和时序图。
+- 新增 `notes/input-3-app.html`：`InputManagerService` → `InputEventReceiver` → `ViewRootImpl` → `View/Activity`，讲按键与坐标事件的派发、消费和 `finishInputEvent`，并附排障地图。
+- 系列首页和 3 篇正文都使用现有 `.flow-diagram` / `.seq-diagram` 组件与内联 SVG；没有引入外部依赖。
+- 笔记库新增 4 张卡片，统计改为 12 篇；首页统计改为 12 篇，latest-note 增加 Input 系列入口。
+- `sitemap.xml` 增加 4 个 URL，总数变为 15；README、AGENTS 同步目录、笔记列表、统计和示意图约定。
+- 未改 `site.css` / `site.js`，资源版本保持 `?v=20261116f`。
+
+**涉及文件：**
+
+- `notes/input-learning-path.html`（新增）
+- `notes/input-1-kernel.html`（新增）
+- `notes/input-2-native.html`（新增）
+- `notes/input-3-app.html`（新增）
+- `notes/index.html`
+- `index.html`
+- `sitemap.xml`
+- `README.md`
+- `AGENTS.md`
+- `CHANGELOG.md`
+
+**验证：**
+
+- 本地 `python -m http.server 8123`：系列首页、3 篇正文、首页、笔记库、`sitemap.xml` 均返回 200。
+- HTML 标签配对检查通过；站内链接与锚点检查 0 个断链；正文代码块均带 `data-file` / `data-title` 和 `data-lang`。
+- `sitemap.xml` 可解析，共 15 个 URL；新增页面 canonical / og:url 均使用无 `.html` 的最终地址。
+- 新页面未出现具体硬件平台、产品型号或 build fingerprint；正文未把具体外设类型作为写作对象。
+- 新增页面包含 8 张流程图 / 时序图 / 内联 SVG，桌面与移动端样式沿用现有响应式组件。
+
+**下一步：** Input 系列保持高层综述；后续按真实问题补充排障细节，不再拆成源码逐函数章节。
+
+**Commit：** 本次提交（见 GitHub history）。
+
 ### 完成 Binder 源码阅读路线第 4–6 章
 
 **目标：** 按既定路线补完最后三章：服务端 `executeCommand` → `Binder.execTransact`、servicemanager 注册/查找、AIDL `Stub.Proxy` → JNI → `BpBinder`，让六章源码链路闭合。

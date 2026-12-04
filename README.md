@@ -31,6 +31,10 @@ Bolin 的个人学习资料站，公开记录 Android、Linux、Binder、Framewo
 │   ├── binder-code-4-server.html    # 第 4 章：executeCommand → Binder.execTransact
 │   ├── binder-code-5-servicemanager.html # 第 5 章：servicemanager
 │   ├── binder-code-6-java-jni.html  # 第 6 章：AIDL Stub.Proxy → BpBinder
+│   ├── input-learning-path.html     # Android Input 系列总览
+│   ├── input-1-kernel.html          # 第 1 篇：内核输入子系统与 evdev
+│   ├── input-2-native.html          # 第 2 篇：InputReader 与 InputDispatcher
+│   ├── input-3-app.html             # 第 3 篇：从 InputChannel 到 View
 │   └── binder-driver.html           # Binder 驱动数据结构交互图解
 ├── assets/
 │   ├── css/site.css                 # 站点样式

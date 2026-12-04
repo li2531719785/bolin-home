@@ -73,8 +73,8 @@
       <h1>笔记库</h1>
       <p>公开的学习工作台。这里放已经整理好的图解、路线和源码笔记；还没想清楚的内容，会先留在“在整理”里。</p>
       <div class="hero-stats">
-        <div class="hero-stat"><b>08</b><span>篇已发布</span></div>
-        <div class="hero-stat"><b>03</b><span>个主题方向</span></div>
+        <div class="hero-stat"><b>12</b><span>篇已发布</span></div>
+        <div class="hero-stat"><b>04</b><span>个主题方向</span></div>
         <div class="hero-stat"><b>UPDATING</b><span>持续修订</span></div>
       </div>
     </section>
@@ -91,7 +91,7 @@
         <button class="filter-chip" type="button" data-filter="kernel" aria-pressed="false">Kernel</button>
         <button class="filter-chip" type="button" data-filter="roadmap" aria-pressed="false">学习路线</button>
       </div>
-      <span class="mono muted" id="noteCount" aria-live="polite">08 篇笔记</span>
+      <span class="mono muted" id="noteCount" aria-live="polite">12 篇笔记</span>
     </div>
 
     <div class="note-grid" id="noteGrid">
@@ -194,6 +194,74 @@
             <span class="tag">Java</span>
           </div>
           <span class="card-read">约 25 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card is-featured reveal" href="input-learning-path.html" data-note-card data-tags="android framework kernel" data-search="android input 系列 输入系统 路线 evdev inputreader inputdispatcher inputchannel viewrootimpl 架构 图解">
+        <div class="card-meta">
+          <span class="card-type">Series / Android Input</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">Android Input 系列</span><span class="title-line">一条事件的旅程</span></h2>
+        <p>从内核 input_event 到 Framework 与 App：三篇图文梳理一条输入事件如何被采集、映射、路由和消费。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Framework</span>
+            <span class="tag">Kernel</span>
+          </div>
+          <span class="card-read">3 篇 · 约 55 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="input-1-kernel.html" data-note-card data-tags="android kernel" data-search="android input 第1篇 内核 输入子系统 evdev input_event eventn 设备驱动 syn_report">
+        <div class="card-meta">
+          <span class="card-type">Input 01 / Kernel</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 1 篇：内核输入</span><span class="title-line">子系统与 evdev</span></h2>
+        <p>设备驱动、input core 与 evdev 如何把硬件变化变成 /dev/input/eventN 里的 input_event。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Kernel</span>
+            <span class="tag">Input</span>
+          </div>
+          <span class="card-read">约 15 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="input-2-native.html" data-note-card data-tags="android framework kernel" data-search="android input 第2篇 native inputreader inputdispatcher eventhub mapper notifyargs focus anr inputchannel">
+        <div class="card-meta">
+          <span class="card-type">Input 02 / Native</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 2 篇：InputReader</span><span class="title-line">与 InputDispatcher</span></h2>
+        <p>原始事件怎样变成 Android 语义，按键和坐标事件又怎样分别找到自己的目标窗口。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Native</span>
+            <span class="tag">Input</span>
+          </div>
+          <span class="card-read">约 20 min</span>
+        </div>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="note-card reveal" href="input-3-app.html" data-note-card data-tags="android framework" data-search="android input 第3篇 inputchannel inputeventreceiver viewrootimpl view activity keyevent motionevent finishinputevent anr">
+        <div class="card-meta">
+          <span class="card-type">Input 03 / Framework + App</span>
+          <span class="card-date">2026.12.04</span>
+        </div>
+        <h2><span class="title-line">第 3 篇：从 InputChannel</span><span class="title-line">到 View</span></h2>
+        <p>事件如何到 app 主线程，窗口树如何派发与消费，以及未完成事件为什么会触发 ANR。</p>
+        <div class="card-bottom">
+          <div class="card-tags">
+            <span class="tag">Android</span>
+            <span class="tag">Framework</span>
+            <span class="tag">App</span>
+          </div>
+          <span class="card-read">约 20 min</span>
         </div>
         <span class="card-arrow" aria-hidden="true">↗</span>
       </a>

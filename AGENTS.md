@@ -39,6 +39,10 @@
 ├── notes/binder-code-4-server.html    # 第 4 章：executeCommand → Binder.execTransact
 ├── notes/binder-code-5-servicemanager.html # 第 5 章：servicemanager
 ├── notes/binder-code-6-java-jni.html  # 第 6 章：AIDL Stub.Proxy → BpBinder
+├── notes/input-learning-path.html     # Android Input 系列总览
+├── notes/input-1-kernel.html          # 第 1 篇：内核输入子系统与 evdev
+├── notes/input-2-native.html          # 第 2 篇：InputReader 与 InputDispatcher
+├── notes/input-3-app.html             # 第 3 篇：从 InputChannel 到 View
 ├── assets/
 │   ├── css/site.css                 # 全站样式（含深色主题、代码块）
 │   ├── js/site.js                   # 主题、筛选、TOC、阅读进度、代码块
@@ -112,9 +116,9 @@
 - 文档中不要写具体硬件平台、产品型号、build fingerprint、内核字符串或内部 AOSP 树名；只写 Android / 内核版本。
 - 代码块必须带 `data-file` / `data-title` 和 `data-lang`；`site.js` 统一加代码头、语法高亮和复制按钮。
 - 代码块可节选：与主线无关的噪声段（调试日志、进程限制检查、`#if 0` 遗留代码）用一行注释 `// ……（省略：原因）` 标记省略，省略内容在标记里说清；主线语句原样保留。若读者要看全文，按 `data-file` 路径查源码。
-- 不再新增概念示意图；`notes/binder-driver.html` 保留为数据结构交互图，不要重写其内部逻辑。
+- 架构综述类文档可以使用现有的 `.flow-diagram` / `.seq-diagram` 组件与内联 SVG；`notes/binder-driver.html` 仍保留为独立的数据结构交互图，不要重写其内部逻辑。除此之外不再新增概念示意图。
 - 旧第 0–4 章已删除，旧 URL 由 `_redirects` 308 到 `notes/binder-learning-path`；第 5 章旧链接同样处理；旧第 1 章 `binder-code-1-client` 308 到总览章。
-- 目前正式笔记有八篇：
+- 目前正式笔记有十二篇：
   1. `notes/binder-driver.html` — Binder 驱动数据结构图解
   2. `notes/binder-learning-path.html` — Binder 源码阅读路线（6 章目录）
   3. `notes/binder-code-1-overview.html` — 第 1 章：调用链总览（地图 + 名词速查 + 阅读约定）
@@ -123,9 +127,14 @@
   6. `notes/binder-code-4-server.html` — 第 4 章：executeCommand → Binder.execTransact（服务端 + BC_REPLY 回程）
   7. `notes/binder-code-5-servicemanager.html` — 第 5 章：servicemanager（main / addService / checkService）
   8. `notes/binder-code-6-java-jni.html` — 第 6 章：AIDL Stub.Proxy → BpBinder（生成代码 + JNI + Java 服务端）
+  9. `notes/input-learning-path.html` — Android Input 系列总览（一条事件的旅程）
+  10. `notes/input-1-kernel.html` — 第 1 篇：内核输入子系统与 evdev
+  11. `notes/input-2-native.html` — 第 2 篇：InputReader 与 InputDispatcher
+  12. `notes/input-3-app.html` — 第 3 篇：从 InputChannel 到 View
 - 新源码章节命名：`notes/binder-code-<n>-<slug>.html`；6 章路线已全部写完。
+- Input 系列命名：`notes/input-learning-path.html` 加 `notes/input-<n>-<slug>.html`；3 篇正文已完成。
 - 旧第 1 章的 BinderProxy / JNI 正文已在第 6 章重写；BpBinder 正文并入第 2 章。
-- 首页和笔记库统计数字（08 篇）必须与真实内容一致。
+- 首页和笔记库统计数字（12 篇）必须与真实内容一致。
 - 读者默认是系统开发者，不要反复做 App 对比。
 - 作者信息以仓库现有内容为准：Bolin、GitHub `li2531719785`、
   `2531719785@qq.com`。不要编造公司、学历或项目经历。
@@ -147,6 +156,10 @@
   - Binder 源码第 4 章：`https://home.bolinlab.top/notes/binder-code-4-server`
   - Binder 源码第 5 章：`https://home.bolinlab.top/notes/binder-code-5-servicemanager`
   - Binder 源码第 6 章：`https://home.bolinlab.top/notes/binder-code-6-java-jni`
+  - Input 系列：`https://home.bolinlab.top/notes/input-learning-path`
+  - Input 第 1 篇：`https://home.bolinlab.top/notes/input-1-kernel`
+  - Input 第 2 篇：`https://home.bolinlab.top/notes/input-2-native`
+  - Input 第 3 篇：`https://home.bolinlab.top/notes/input-3-app`
 - 页面内部链接仍可保留 `.html`，方便 `python -m http.server` 本地预览；
   线上会 308 跳转，功能正常。
 - 新增页面后必须：
@@ -182,7 +195,7 @@
    打开 <http://127.0.0.1:8123/>。
 
 2. 修改后检查：
-   - 首页、笔记库、关于页、八篇笔记、404
+   - 首页、笔记库、关于页、十二篇笔记、404
    - 桌面宽度（1440）和手机宽度（390）无横向溢出
    - 控制台无 JS 错误
    - 主题切换、搜索、筛选、TOC 正常
@@ -199,9 +212,9 @@
 5. 每次完成后更新 `CHANGELOG.md`；如果项目状态有变化，同步更新本文件的
    “当前状态”和“下一步”。
 
-## 9. 当前状态（2026-12-04，6 章源码路线完成）
+## 9. 当前状态（2026-12-04，Binder 6 章 + Input 3 篇完成）
 
-- 首页 / 笔记库 / 关于 / 404 / 八篇笔记可访问：Binder 驱动图、源码阅读路线、源码第 1–6 章。
+- 首页 / 笔记库 / 关于 / 404 / 十二篇笔记可访问：Binder 驱动图、源码路线第 1–6 章、Android Input 系列。
 - 旧第 0–4 章已删除，旧 URL 308 到源码阅读路线；第 5 章旧链接同样 308；旧第 1 章 `binder-code-1-client` 308 到总览章。
 - 源码阅读路线固定 6 章：总览 → C++ 客户端 → 驱动 → 服务端 → servicemanager → Java/JNI 收尾。
 - 第 1 章已写：`notes/binder-code-1-overview.html`，只做导航（调用链地图、名词速查、阅读约定）。
@@ -210,10 +223,11 @@
 - 第 4 章已写：`notes/binder-code-4-server.html`，`executeCommand` → `BBinder::transact` / `onTransact` → `JavaBBinder::onTransact` → Java `Binder.execTransact`，并补 `sendReply` / `BC_REPLY` 回程。
 - 第 5 章已写：`notes/binder-code-5-servicemanager.html`，servicemanager main（Android 15 的 Looper 版）、`ServiceManager::addService` / `checkService`、客户端 `defaultServiceManager` 与 `BpBinder(0)`。
 - 第 6 章已写：`notes/binder-code-6-java-jni.html`，用真实 AIDL `ISchedulingPolicyService` 的生成代码讲 `Stub.Proxy` → `BinderProxy` → JNI → `BpBinder`，并接回 Java 服务端 `Stub.onTransact`。
+- Input 系列已写：`notes/input-learning-path.html` 总览；第 1 篇 `input-1-kernel.html`（input_event / evdev）、第 2 篇 `input-2-native.html`（InputReader / InputDispatcher）、第 3 篇 `input-3-app.html`（InputChannel / ViewRootImpl / View）。
 - 内核源码：`/home/libolin/v610/vendor/open_source/common-kernel-6.6`（6.6.47）。
-- 学习路线不再讲知识点；首页 / 笔记库统计为 08 篇，sitemap 11 个 URL。
+- 首页 / 笔记库统计为 12 篇，sitemap 15 个 URL。
 - 本地 Prism 1.30.0 按需加载；CSS / JS 版本号 `?v=20261116f`。
-- 工作区：6 章正文已完成；Cloudflare Pages 自动部署 `main`。
+- 工作区：Binder 6 章与 Input 3 篇已完成；Cloudflare Pages 自动部署 `main`。
 - 最近关键提交：
   - `9b93b8e` 总览章地图补返回路径、handle 词条改写
   - `c69c562` 第 1 章场景、地图、名词速查
@@ -222,10 +236,11 @@
   - 本次：新增第 4 章 executeCommand → Binder.execTransact（见 GitHub history）
   - 本次：新增第 5 章 servicemanager（见 GitHub history）
   - 本次：新增第 6 章 AIDL → JNI → BpBinder（见 GitHub history）
+  - 本次：新增 Android Input 系列总览 + 3 篇正文（见 GitHub history）
 
 ## 10. 下一步建议
 
-1. 内容维护：6 章路线已完整，后续优先按真实问题修订，不再补概念章节。
+1. 内容维护：Binder 6 章与 Input 3 篇已完整，后续优先按真实问题修订，不再补概念章节。
 2. 可选增强：给每篇长文生成独立 OG 封面、增加 RSS / Atom 订阅。
 3. 继续保证：代码完整上下文 > 解释 > 运行证据；不写概念章节，不用 `service check` 示例。
 
