@@ -18,6 +18,10 @@
 /notes/binder-code-1-client       /notes/binder-code-1-overview  308
 /notes/binder-code-1-client.html  /notes/binder-code-1-overview  308
 
+# The interactive Binder driver structure page was retired as too advanced.
+/notes/binder-driver       /notes/binder-learning-path  308
+/notes/binder-driver.html  /notes/binder-learning-path  308
+
 # Keep the exact .html path for Google Search Console file verification.
 # Cloudflare Pages otherwise issues a 308 redirect to the extensionless URL.
 /google85aa571083e49c47.html  /google85aa571083e49c47.txt  200

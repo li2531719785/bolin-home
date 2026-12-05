@@ -15,6 +15,48 @@ Bolin Lab 的开发记录。每次完成一轮开发后追加一条，至少包�
 
 ## 2026-12-04
 
+### 下架 Binder 驱动数据结构交互页
+
+**目标：** 移除过于复杂、且与 Binder 第 3 章内容重叠的独立交互页，降低首页和笔记库的认知负担。
+
+**改动：**
+
+- 删除 `notes/binder-driver.html`。
+- `_redirects` 增加旧 URL 的 308 跳转：`/notes/binder-driver` → `/notes/binder-learning-path`。
+- 首页删除“想先看交互图”入口，Binder 路线卡从 8 篇改为 7 篇，统计 21 → 20。
+- 笔记库删除 Binder 驱动数据结构卡片，统计 21 → 20。
+- Binder 路线、第 1、3、6 章移除指向 `binder-driver.html` 的链接，相关说明改为指向第 3 章正文。
+- `about/index.html` 删除 2026.11.14 的发布时间线条目。
+- `sitemap.xml` 删除旧 URL，总数 24 → 23。
+- README、AGENTS 同步目录、笔记列表、统计和当前状态；历史 CHANGELOG 记录保留。
+
+**涉及文件：**
+
+- `notes/binder-driver.html`（删除）
+- `_redirects`
+- `index.html`
+- `notes/index.html`
+- `notes/binder-learning-path.html`
+- `notes/binder-code-1-overview.html`
+- `notes/binder-code-3-driver.html`
+- `notes/binder-code-6-java-jni.html`
+- `about/index.html`
+- `sitemap.xml`
+- `README.md`
+- `AGENTS.md`
+- `CHANGELOG.md`
+
+**验证：**
+
+- 全站搜索 `binder-driver`，除 `_redirects` 和历史 CHANGELOG 外无引用。
+- 首页 / 笔记库统计为 20 篇，sitemap 23 个 URL。
+- 本地 HTML 标签、站内链接、锚点检查通过；首页、笔记库、Binder 路线和第 1–6 章均返回 200。
+- 部署后检查旧 URL 返回 308，最终落到 `notes/binder-learning-path`。
+
+**下一步：** 观察首页“Binder 源码 7 篇”的表述是否需要再精简；第 3 章已保留驱动结构说明，不再补独立图解页。
+
+**Commit：** 本次提交（见 GitHub history）。
+
 ### 整理首页信息层级：从档案列表改为入口页
 
 **目标：** 去掉首页的重复分类和装饰性内容，让读者一眼知道这个站有什么、从哪里开始。

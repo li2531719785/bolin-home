@@ -43,8 +43,7 @@ Bolin 的个人学习资料站，公开记录 Android、Linux、Binder、Framewo
 │   ├── tree-learning-path.html      # 数据结构入门系列总览
 │   ├── tree-1-binary.html           # 第 1 篇：二叉树
 │   ├── tree-2-bst.html              # 第 2 篇：BST
-│   ├── tree-3-red-black.html        # 第 3 篇：红黑树
-│   └── binder-driver.html           # Binder 驱动数据结构交互图解
+│   └── tree-3-red-black.html        # 第 3 篇：红黑树
 ├── assets/
 │   ├── css/site.css                 # 站点样式
 │   ├── css/tree.css                 # 树交互演示样式
@@ -65,7 +64,6 @@ Bolin 的个人学习资料站，公开记录 Android、Linux、Binder、Framewo
 └── CHANGELOG.md                     # 每次开发完成后的记录
 ```
 
-`notes/binder-driver.html` 是一份自包含的交互长文，使用独立的内联样式和脚本，方便单独分享。
 
 > Cloudflare Pages 默认启用 pretty URLs：访问 `*.html` 会 308 到无扩展名地址。页面里的本地链接保留 `.html` 方便本地预览，canonical / sitemap 使用线上最终地址（无 `.html`）。
 

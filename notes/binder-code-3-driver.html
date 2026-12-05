@@ -481,7 +481,7 @@ out:
 	// ……（省略：链表、红黑树、统计、pid 等字段）
 };</code></pre>
         <p><code>binder_buffer</code>（<code>binder_alloc.h</code> 42 行）：目标进程 mmap 区里的一段；<code>user_data</code> 就是交给用户空间的地址，<code>transaction</code> 指回占用它的事务。</p>
-        <p>字段之间的关系可以打开 <a href="binder-driver.html">《Android Binder 驱动数据结构关系》</a> 交互图对照。</p>
+        <p>把这些字段和本章事务主线对上，就能理解 handle、node、ref 和 buffer 在驱动里的关系。</p>
         <p><strong>认完结构体，回来看读侧怎么把事务送回用户空间。</strong></p>
 
         <h2>六、binder_thread_read</h2>
