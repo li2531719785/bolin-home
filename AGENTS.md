@@ -258,8 +258,9 @@
 - 启动系列已写：`notes/boot-learning-path.html` 总览；第 1 篇 `boot-1-kernel.html`（kernel → init）、第 2 篇 `boot-2-init.html`（init 两阶段）、第 3 篇 `boot-3-zygote.html`（Zygote / system_server）、第 4 篇 `boot-4-system-server.html`（boot phase / Launcher / BOOT_COMPLETED）。
 - 数据结构系列已写：`notes/tree-learning-path.html` 总览；第 1 篇 `tree-1-binary.html`（二叉树 / 遍历）、第 2 篇 `tree-2-bst.html`（BST / 退化）、第 3 篇 `tree-3-red-black.html`（红黑树 / 旋转 / 插入修复）。交互组件在 `assets/css/tree.css` 和 `assets/js/tree-demo.js`。
 - 内核源码：`/home/libolin/v610/vendor/open_source/common-kernel-6.6`（6.6.47）。
+- 首页已整理为 Hero → 四条学习路线 → 最近 4 条更新 → 关于；不再堆叠 Featured 卡和独立 Focus areas。
 - 首页 / 笔记库统计为 21 篇，sitemap 24 个 URL。
-- 本地 Prism 1.30.0 按需加载；CSS / JS 版本号 `?v=20261204c`。
+- 本地 Prism 1.30.0 按需加载；CSS / JS 版本号 `?v=20261204d`。
 - 工作区：Binder 6 章、Input 3 篇、Boot 4 篇、Tree 3 篇已完成；Cloudflare Pages 自动部署 `main`。
 - 最近关键提交：
   - `9b93b8e` 总览章地图补返回路径、handle 词条改写
