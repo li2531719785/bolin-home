@@ -178,3 +178,13 @@
   .tree-canvas svg { min-width: 480px; }
   .tree-controls input { width: 78px; }
 }
+
+@media (min-width: 1280px) {
+  .tree-demo h3 { font-size: 18px; }
+  .tree-demo-kicker { font-size: 9px; }
+  .tree-legend { font-size: 9px; }
+  .tree-controls button,
+  .tree-controls input { font-size: 10px; min-height: 36px; }
+  .tree-status { font-size: 10px; }
+  .tree-node text { font-size: 13px; }
+}
